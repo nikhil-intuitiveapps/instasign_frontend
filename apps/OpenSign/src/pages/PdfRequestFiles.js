@@ -1329,10 +1329,6 @@ function PdfRequestFiles(
 																			style="margin: 0; mso-line-height-alt: 21px;">
 																			 </p>
 															
-																		<p
-																			style="margin: 0; mso-line-height-alt: 21px;">
-                                                                            Your dedication, hard work, and valuable contributions have made a meaningful impact on our success. We sincerely appreciate your commitment and look forward to your continued excellence in the journey ahead.
-																			 </p>
 																			 
 																			 
 																		
