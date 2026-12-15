@@ -3,7 +3,7 @@ import Parse from "parse";
 import { useDispatch } from "react-redux";
 import axios from "axios";
 import Title from "../components/Title";
-import { NavLink, useNavigate, useLocation } from "react-router";
+import { NavLink, Navigate, useNavigate, useLocation } from "react-router";
 import login_img from "../assets/images/instasign.jpg";
 import { useWindowSize } from "../hook/useWindowSize";
 import ModalUi from "../primitives/ModalUi";
@@ -23,6 +23,7 @@ import Loader from "../primitives/Loader";
 import { useTranslation } from "react-i18next";
 import { ToastContainer, toast } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
+import { clearQaAdmin, keycloakCallbackPath, startKeycloakLogin } from "../constant/keycloakAuth";
 // import SelectLanguage from "../components/pdf/SelectLanguage";
 // import env_data from "../env_data.json";
 
@@ -62,6 +63,15 @@ function Login() {
   
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("code") && params.get("state")) return;
+    const oauthError = params.get("error");
+    if (oauthError) {
+      showToast(
+        `SSO error: ${params.get("error_description") || oauthError}`,
+        "error"
+      );
+    }
     checkUserExt();
     // eslint-disable-next-line
   }, []);
@@ -98,8 +108,17 @@ function Login() {
     setState({ ...state, [name]: value });
   };
 
+  const handleSsoLogin = async () => {
+    try {
+      await startKeycloakLogin();
+    } catch (error) {
+      showToast(error.message || "SSO is not configured.", "error");
+    }
+  };
+
   const handleSubmit = async (event) => {
     localStorage.removeItem("accesstoken");
+    clearQaAdmin();
     event.preventDefault();
     if (!emailRegex.test(state.email)) {
       showToast("Please enter a valid email address.", "warning");
@@ -518,6 +537,16 @@ function Login() {
     setIsChecked(!isChecked);
   };
 
+  const keycloakParams = new URLSearchParams(location.search);
+  if (keycloakParams.get("code") && keycloakParams.get("state")) {
+    return (
+      <Navigate
+        to={`${keycloakCallbackPath()}${location.search}`}
+        replace
+      />
+    );
+  }
+
   return (
     <>
      
@@ -641,6 +670,22 @@ function Login() {
                     {t("Sign In")}
                   </button>
                 </div>
+                <div className="relative my-4">
+                  <div className="absolute inset-0 flex items-center">
+                    <div className="w-full border-t border-gray-300"></div>
+                  </div>
+                  <div className="relative flex justify-center text-sm">
+                    <span className="px-2 bg-white text-gray-500">OR</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleSsoLogin}
+                  className="w-full border border-blue-600 text-blue-600 font-bold py-3 rounded-md hover:bg-blue-50 transition duration-200 flex items-center justify-center gap-2"
+                >
+                  <i className="fa fa-key" aria-hidden="true"></i>
+                  Login with SSO
+                </button>
               </form>
               <div className="text-center mt-2">
                 <span className="text-sm">
