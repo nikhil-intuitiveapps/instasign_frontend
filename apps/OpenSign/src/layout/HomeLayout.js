@@ -16,6 +16,7 @@ import { useTranslation } from "react-i18next";
 import { setPaymentMode } from "../redux/reducers/PaymentReducer";
 import AccountActivationModal from "../primitives/AccountActivationModal";
 import { saveLanguageInLocal } from "../constant/Utils";
+import { mergeQaAdminIntoUser } from "../constant/keycloakAuth";
 const HomeLayout = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
@@ -72,7 +73,7 @@ const HomeLayout = () => {
         }
       });
 
-      const userData = response.data.data[0];
+      const userData = mergeQaAdminIntoUser(response.data?.data?.[0] || {});
       localStorage.setItem("djangoUser", JSON.stringify(userData));
       if (userData.payment_mode === 'pre_paid') {
         dispatch(setPaymentMode(false)); // Set to false for Prepaid

@@ -10,6 +10,7 @@ import {
   saveLanguageInLocal
 } from "../constant/Utils";
 import { useTranslation } from "react-i18next";
+import QaAdminSwitcher from "./QaAdminSwitcher";
 const Header = ({ showSidebar, setIsMenu, isPendingVerification }) => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
@@ -236,6 +237,7 @@ const Header = ({ showSidebar, setIsMenu, isPendingVerification }) => {
         </div> */}
 
          {/* {!isPendingVerification && ( */}
+          <QaAdminSwitcher />
           <div className="flex-none gap-2 flex items-center" id="profile-menu">
             <div className="op-dropdown op-dropdown-end relative">
               <div

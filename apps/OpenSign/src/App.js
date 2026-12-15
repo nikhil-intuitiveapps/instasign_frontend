@@ -2,6 +2,7 @@ import React, { useState, useEffect, lazy } from "react";
 import { Routes, Route, BrowserRouter } from "react-router";
 import { pdfjs } from "react-pdf";
 import Login from "./pages/Login";
+import KeycloakCallback from "./pages/KeycloakCallback";
 import Form from "./pages/Form";
 import Report from "./pages/Report";
 import Dashboard from "./pages/Dashboard";
@@ -106,6 +107,7 @@ function App() {
             
             <Route element={<ValidateRoute />}>
               <Route exact path="/login" element={<Login />} />
+              <Route exact path="/app/login" element={<Login />} />
                   <Route
                     path="/addadmin"
                     element={<LazyPage Page={AddAdmin} />}
@@ -223,6 +225,8 @@ function App() {
               />
             </Route>
             <Route path="/success" element={<DocSuccessPage />} />
+            <Route path="/keycloak/callback" element={<KeycloakCallback />} />
+            <Route path="/app/keycloak/callback" element={<KeycloakCallback />} />
  
             <Route path="*" element={<PageNotFound />} />
           </Routes>
